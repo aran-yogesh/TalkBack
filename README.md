@@ -138,7 +138,7 @@ A mischievous macOS floating avatar that acts as your sassy, helpful (but pushy)
 ### Basic Usage
 
 1. **Start the App**: Run `./ConversationalTalkBack`
-2. **Grant Camera Permission**: Allow camera access when prompted (required for vision monitoring)
+2. **Grant Microphone Permission**: Allow microphone access when prompted (required for voice input)
 3. **Talk to TalkBack**:
    - **Click and HOLD** the avatar
    - **Speak** your message
