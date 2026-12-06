@@ -197,7 +197,7 @@ TalkBack can watch your terminal and roast you when your code fails! Here's how:
 ### ElevenLabs Speech-to-Text
 - **Endpoint**: `https://api.elevenlabs.io/v1/speech-to-text`
 - **Model**: `scribe_v1`
-- **Input**: WAV audio (16kHz, mono, PCM)
+- **Input**: WAV audio (mono PCM at the microphone's native sample rate)
 - **Output**: Transcribed text with language detection
 
 ### ElevenLabs Text-to-Speech
