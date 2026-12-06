@@ -81,7 +81,7 @@ A mischievous macOS floating avatar that acts as your sassy, helpful (but pushy)
   - [Gemini](https://aistudio.google.com/) - Vision & behavior analysis *(planned)*
   - [ElevenLabs Speech-to-Text](https://elevenlabs.io/) - Voice recognition
   - [ElevenLabs Text-to-Speech](https://elevenlabs.io/) - Voice synthesis (Ivanna voice)
-- **Audio & Video**: AVFoundation (NSSound, AVAudioRecorder, AVCaptureSession)
+- **Audio**: AVFoundation (AVAudioEngine for recording, AVAudioPlayer for playback)
 
 ## 🚀 Quick Start
 
@@ -151,9 +151,14 @@ A mischievous macOS floating avatar that acts as your sassy, helpful (but pushy)
 
 TalkBack can watch your terminal and roast you when your code fails! Here's how:
 
-1. **Start TalkBack** (it automatically monitors `/tmp/talkback_message.json`)
+1. **Install the Python dependencies**:
+   ```bash
+   pip3 install mcp watchdog
+   ```
 
-2. **Run your code through the monitor**:
+2. **Start TalkBack** (it automatically monitors `/tmp/talkback_message.json`)
+
+3. **Run your code through the monitor**:
    ```bash
    # Test with a script that has errors (will trigger full roast 🔥)
    python3 cursor_code_monitor.py run 'python3 your_broken_script.py'
@@ -165,12 +170,12 @@ TalkBack can watch your terminal and roast you when your code fails! Here's how:
    python3 cursor_code_monitor.py run 'swift your_code.swift'
    ```
 
-3. **TalkBack will roast you based on errors**:
+4. **TalkBack will roast you based on errors**:
    - ✅ **0 errors**: "Oh wow, it ACTUALLY worked? Color me shocked, darling! 💅✨"
    - 😏 **1 error**: "ONE error? Cute. At least you're almost there, sweetheart. 😏"
    - 🔥 **2+ errors**: "Oh HONEY, what is this hot mess? Did you code this with your eyes closed? 🔥💀"
 
-4. **Example test**:
+5. **Example test**:
    ```bash
    # This will trigger a savage roast
    python3 cursor_code_monitor.py run 'python3 broken_code.py'
@@ -191,13 +196,16 @@ TalkBack can watch your terminal and roast you when your code fails! Here's how:
 | `start_talkback_mcp.sh` | Compiles and launches TalkBack with MCP support |
 | `start_integration.sh` | Sets up venv and verifies MCP connection |
 | `mcp_config.json` | Cursor IDE MCP server configuration |
+| `tests/` | Python tests for the code monitor and MCP server |
+| `scripts/generate_agents_md.py` | Regenerates `AGENTS.md` |
+| `QUICK_START.md`, `API_KEY_SETUP.md`, `MCP_SETUP.md` | Extra setup guides |
 
 ## 📋 API Endpoints Used
 
 ### ElevenLabs Speech-to-Text
 - **Endpoint**: `https://api.elevenlabs.io/v1/speech-to-text`
 - **Model**: `scribe_v1`
-- **Input**: WAV audio (16kHz, mono, PCM)
+- **Input**: WAV audio (mono PCM at the microphone's native sample rate)
 - **Output**: Transcribed text with language detection
 
 ### ElevenLabs Text-to-Speech
@@ -239,7 +247,7 @@ TalkBack is designed to be:
 
 ### Rate Limit Errors?
 - OpenAI usage limits: Check your account for current limits
-- Add payment method or wait 20 seconds between requests
+- TalkBack already waits ~22 seconds between OpenAI calls; add a payment method to raise your limits
 
 ### Missing `config.swift`?
 - Copy the template: `cp config.swift.template config.swift`
@@ -253,7 +261,7 @@ TalkBack is designed to be:
 ### Crashes on Launch?
 - Compile with explicit target: `-target arm64-apple-macosx13.0`
 - Check Swift version: `swift --version`
-- Beta macOS can be unstable with Speech framework
+- Make sure you're on macOS 13.0 or later
 
 ## 📝 Development Notes
 
@@ -275,7 +283,7 @@ This project was developed on **macOS 26.0.1 beta** with **Swift 6.2**, which re
 
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to:
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Feel free to:
 - Report bugs
 - Suggest new features
 - Submit pull requests
