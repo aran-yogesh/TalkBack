@@ -253,7 +253,7 @@ TalkBack is designed to be:
 ### Crashes on Launch?
 - Compile with explicit target: `-target arm64-apple-macosx13.0`
 - Check Swift version: `swift --version`
-- Beta macOS can be unstable with Speech framework
+- Make sure you're on macOS 13.0 or later
 
 ## 📝 Development Notes
 
