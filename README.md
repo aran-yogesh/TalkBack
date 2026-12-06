@@ -239,7 +239,7 @@ TalkBack is designed to be:
 
 ### Rate Limit Errors?
 - OpenAI usage limits: Check your account for current limits
-- Add payment method or wait 20 seconds between requests
+- TalkBack already waits ~22 seconds between OpenAI calls; add a payment method to raise your limits
 
 ### Missing `config.swift`?
 - Copy the template: `cp config.swift.template config.swift`
