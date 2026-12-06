@@ -278,7 +278,7 @@ This project was developed on **macOS 26.0.1 beta** with **Swift 6.2**, which re
 
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to:
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Feel free to:
 - Report bugs
 - Suggest new features
 - Submit pull requests
