@@ -191,6 +191,9 @@ TalkBack can watch your terminal and roast you when your code fails! Here's how:
 | `start_talkback_mcp.sh` | Compiles and launches TalkBack with MCP support |
 | `start_integration.sh` | Sets up venv and verifies MCP connection |
 | `mcp_config.json` | Cursor IDE MCP server configuration |
+| `tests/` | Python tests for the code monitor and MCP server |
+| `scripts/generate_agents_md.py` | Regenerates `AGENTS.md` |
+| `QUICK_START.md`, `API_KEY_SETUP.md`, `MCP_SETUP.md` | Extra setup guides |
 
 ## 📋 API Endpoints Used
 
