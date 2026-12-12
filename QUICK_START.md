@@ -16,7 +16,7 @@ TalkBack now watches your code in Cursor IDE and roasts you when you mess up!
 ### Step 1: Start TalkBack Avatar
 
 ```bash
-cd /Users/aran/Desktop/talkback
+cd TalkBack
 ./start_talkback_mcp.sh
 ```
 
@@ -71,12 +71,12 @@ python3 cursor_code_monitor.py run "python3 broken_code.py"
 
 | File | Purpose |
 |------|---------|
-| `MCPTalkBack.swift` | Main TalkBack avatar with MCP monitoring |
-| `MCPTalkBack` | Compiled binary (run this!) |
+| `ConversationalTalkBack.swift` | Main TalkBack avatar with MCP monitoring |
+| `ConversationalTalkBack` | Compiled binary (run this!) |
 | `cursor_code_monitor.py` | Monitors code execution, counts errors |
 | `cursor_mcp_server.py` | MCP server for Cursor integration |
-| `test_roast.py` | Manual roast trigger (testing) |
-| `test_with_errors.py` | Demo script with intentional errors |
+| `test_mcp_connection.py` | Sends a test message to TalkBack |
+| `broken_code.py` | Demo script with intentional errors |
 | `start_talkback_mcp.sh` | Easy start script |
 | `MCP_SETUP.md` | Detailed setup guide |
 
@@ -100,17 +100,17 @@ python3 cursor_code_monitor.py run "python3 broken_code.py"
 ### TalkBack not speaking?
 ```bash
 # Check if running
-ps aux | grep MCPTalkBack
+ps aux | grep ConversationalTalkBack
 
 # Restart
-pkill MCPTalkBack
+pkill ConversationalTalkBack
 ./start_talkback_mcp.sh
 ```
 
 ### Roasts not triggering?
 ```bash
 # Check message file exists
-cat /tmp/talkback_message.json
+cat /tmp/talkback_message.yaml
 
 # Try manual test
 python3 test_mcp_connection.py
