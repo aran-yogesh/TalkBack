@@ -107,7 +107,7 @@ Add your API keys to `config.swift`. *And for the love of all things holy, don't
 ### 5. 🔨 Build & Test
 
 ```bash
-swiftc -o ConversationalTalkBack ConversationalTalkBack.swift \
+swiftc -o ConversationalTalkBack config.swift ConversationalTalkBack.swift \
   -framework Cocoa -framework Foundation -framework AVFoundation \
   -target arm64-apple-macosx13.0
 ```
