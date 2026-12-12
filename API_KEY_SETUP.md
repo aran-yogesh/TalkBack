@@ -49,7 +49,7 @@ struct Config {
 After updating your API keys, recompile:
 
 ```bash
-swiftc -O -target arm64-apple-macosx13.0 ConversationalTalkBack.swift -o ConversationalTalkBack
+swiftc -O -target arm64-apple-macosx13.0 config.swift ConversationalTalkBack.swift -o ConversationalTalkBack
 ```
 
 ## Security Warning
