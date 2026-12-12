@@ -28,7 +28,7 @@ This feature seamlessly integrates with your Cursor IDE workflow without disturb
                        │
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
-│          /tmp/talkback_message.json (IPC File)               │
+│          /tmp/talkback_message.yaml (IPC File)               │
 │  {                                                           │
 │    "prompt": "ROAST ME! 5 errors...",                        │
 │    "type": "roast",                                          │
@@ -93,7 +93,6 @@ This feature seamlessly integrates with your Cursor IDE workflow without disturb
 ### Existing Files (untouched):
 - **`cursor_mcp_server.py`**: Full MCP server (requires `mcp` package)
 - **`cursor_code_monitor.py`**: Alternative monitor (requires `watchdog` package)
-- **`MCPTalkBack.swift`**: Standalone MCP version (reference implementation)
 
 ---
 
@@ -210,7 +209,7 @@ The MCP monitor looks for these error patterns in terminal output:
 - `AttributeError`, `ImportError`, `ModuleNotFoundError`
 
 ### Polling Mechanism
-- **Frequency**: TalkBack checks `/tmp/talkback_message.json` every **0.5 seconds**
+- **Frequency**: TalkBack checks `/tmp/talkback_message.yaml` every **0.5 seconds**
 - **Debouncing**: Only processes new messages (checks timestamp)
 - **Non-blocking**: Runs on a separate timer, doesn't interfere with other features
 
@@ -260,17 +259,17 @@ Keep it under 30 words. Be dramatic.
 
 ### TalkBack not roasting?
 1. Check if TalkBack is running: `ps aux | grep ConversationalTalkBack`
-2. Verify the JSON file is being created: `cat /tmp/talkback_message.json`
+2. Verify the message file is being created: `cat /tmp/talkback_message.yaml`
 3. Check TalkBack terminal output for "New MCP message" logs
 
 ### Roasts are too harsh/mild?
 - Edit the `generateRoastResponse` function in `ConversationalTalkBack.swift`
 - Adjust the system prompts to your liking
-- Recompile: `swiftc -O -target arm64-apple-macosx13.0 ConversationalTalkBack.swift -o ConversationalTalkBack`
+- Recompile: `swiftc -O -target arm64-apple-macosx13.0 config.swift ConversationalTalkBack.swift -o ConversationalTalkBack`
 
 ### Want different error thresholds?
-- Edit `test_mcp_roast.py`
-- Change line 54-63 to adjust when each roast type triggers
+- Edit `ROAST_ERROR_THRESHOLD` near the top of `cursor_code_monitor.py` (default `2`)
+- `send_to_talkback()` in the same file picks the roast type from the error count
 
 ---
 
