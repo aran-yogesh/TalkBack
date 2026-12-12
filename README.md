@@ -199,7 +199,7 @@ TalkBack can watch your terminal and roast you when your code fails! Here's how:
 | `cline_mcp_settings.json` | Example MCP server configuration for Cline (edit the paths for your machine) |
 | `tests/` | Python tests for the code monitor and MCP server |
 | `scripts/generate_agents_md.py` | Regenerates `AGENTS.md` |
-| `QUICK_START.md`, `API_KEY_SETUP.md`, `MCP_SETUP.md` | Extra setup guides |
+| `QUICK_START.md`, `API_KEY_SETUP.md`, `MCP_SETUP.md`, `MCP_INTEGRATION.md` | Extra setup guides |
 
 ## 📋 API Endpoints Used
 
