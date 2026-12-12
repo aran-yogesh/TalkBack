@@ -5,10 +5,17 @@
 echo "Starting TalkBack with Cursor IDE Integration..."
 echo ""
 
+# Check for API key config
+if [ ! -f "config.swift" ]; then
+    echo "config.swift not found. Run: cp config.swift.template config.swift"
+    echo "Then add your API keys to config.swift and re-run this script."
+    exit 1
+fi
+
 # Check if compiled
-if [ ! -f "MCPTalkBack" ]; then
-    echo "Compiling MCPTalkBack..."
-    swiftc -o MCPTalkBack MCPTalkBack.swift \
+if [ ! -f "ConversationalTalkBack" ]; then
+    echo "Compiling ConversationalTalkBack..."
+    swiftc -o ConversationalTalkBack config.swift ConversationalTalkBack.swift \
       -framework Cocoa -framework Foundation -framework AVFoundation \
       -target arm64-apple-macosx13.0
 
@@ -40,14 +47,14 @@ echo "Starting TalkBack Avatar..."
 echo ""
 
 # Start TalkBack in background
-./MCPTalkBack &
+./ConversationalTalkBack &
 TALKBACK_PID=$!
 
 echo "TalkBack running (PID: $TALKBACK_PID)"
 echo ""
 echo "Quick Guide:"
 echo "   1. Run code with: python3 cursor_code_monitor.py run \"YOUR_COMMAND\""
-echo "   2. Test roasts with: python3 test_roast.py [1|2|3]"
+echo "   2. Test roasts with: python3 test_mcp_connection.py"
 echo "   3. Stop TalkBack: kill $TALKBACK_PID"
 echo ""
 echo "TalkBack is watching your code... Ready to roast!"
