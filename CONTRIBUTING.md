@@ -134,7 +134,7 @@ cp config.swift.template config.swift
 # Edit config.swift with your API keys ✏️
 
 # Compile 🔨
-swiftc -o ConversationalTalkBack ConversationalTalkBack.swift \
+swiftc -o ConversationalTalkBack config.swift ConversationalTalkBack.swift \
   -framework Cocoa -framework Foundation -framework AVFoundation \
   -target arm64-apple-macosx13.0
 
